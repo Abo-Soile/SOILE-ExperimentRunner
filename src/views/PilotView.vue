@@ -1,42 +1,29 @@
 <template>
   <div class="h-screen">
-    <Button v-if="!started" :disabled="!pilotedElement" @click="start"
-      >Start Study Pilot</Button
-    >
+    <Button v-if="!started" :disabled="!pilotedElement" @click="start">Start Study Pilot</Button>
     <div class="h-full" v-if="started && !finished">
       <ProgressSpinner v-if="loading"> </ProgressSpinner>
-      <CodeRunner
-        v-else
-        class="h-screen w-full"
-        :currentTaskSettings="taskInfo"
-        :code="code"
-        @handleUpload="handleFileUpload"
-        @submitResults="submitResults"
-        @handleError="handleError"
-      ></CodeRunner>
+      <CodeRunner v-else class="h-screen w-full" :currentTaskSettings="taskInfo" :code="code"
+        @handleUpload="handleFileUpload" @submitResults="submitResults" @handleError="handleError"></CodeRunner>
     </div>
     <div v-if="finished">
       <h3>Results</h3>
-      <JsonViewer :value="results"></JsonViewer>
+      <VueJsonPretty :data="results"></VueJsonPretty>
       <div v-if="outputData.length > 0">
         <h3>OUtputs</h3>
-        <JsonViewer :value="outputData"></JsonViewer>
+        <VueJsonPretty :data="outputData"></VueJsonPretty>
       </div>
       <div v-if="persistentData.length > 0">
         <h3>Persistent Data</h3>
-        <JsonViewer :value="persistentData"></JsonViewer>
+        <VueJsonPretty :data="persistentData"></VueJsonPretty>
       </div>
       <div v-if="uploadedFiles.length > 0" class="uploadedFiles">
         Uploaded Files:
-        <FileViewerDialog
-          v-for="file in uploadedFiles"
-          :fileName="file.name"
-          :file="file.file"
-        ></FileViewerDialog>
+        <FileViewerDialog v-for="file in uploadedFiles" :fileName="file.name" :file="file.file"></FileViewerDialog>
       </div>
       <div v-if="randomAssignments.length > 0">
         <h3>Random Assigments</h3>
-        <JsonViewer :value="randomAssignments"></JsonViewer>
+        <VueJsonPretty :data="randomAssignments"></VueJsonPretty>
       </div>
     </div>
   </div>
@@ -48,7 +35,7 @@
  * walk through process of a participant.
  */
 import CodeRunner from "@/components/coderunner/CodeRunner.vue";
-import JsonViewer from "vue-json-viewer";
+import VueJsonPretty from 'vue-json-pretty';
 import FileViewerDialog from "@/components/utils/FileViewerDialog.vue";
 import Button from "primevue/button";
 import ProgressSpinner from "primevue/progressspinner";
@@ -63,7 +50,7 @@ export default {
   components: {
     FileViewerDialog,
     CodeRunner,
-    JsonViewer,
+    VueJsonPretty,
     Button,
     ProgressSpinner,
   },
@@ -170,10 +157,10 @@ export default {
       if (this.currentElement != null) {
         this.$router.push(
           "/pilot/" +
-            this.currentElement.UUID +
-            "/" +
-            this.currentElement.version +
-            "/"
+          this.currentElement.UUID +
+          "/" +
+          this.currentElement.version +
+          "/"
         );
         await nextTick();
       } else {
@@ -248,9 +235,9 @@ export default {
           const nextPos = Math.floor(Math.random() * available.length);
           console.log(
             "Choosing positon " +
-              nextPos +
-              " which has ID: " +
-              available[nextPos]
+            nextPos +
+            " which has ID: " +
+            available[nextPos]
           );
           experiment.done.push(available[nextPos]);
           return this.elements[available[nextPos]];

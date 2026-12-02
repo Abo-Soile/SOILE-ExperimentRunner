@@ -4,34 +4,25 @@
       <div>
         <Button @click="stopTask">Stop Task</Button>
       </div>
-      <CodeRunner
-        :currentTaskSettings="taskInfo"
-        :code="code"
-        @handleUpload="handleFileUpload"
-        @submitResults="submitResults"
-        @handleError="handleError"
-      ></CodeRunner>
+      <CodeRunner :currentTaskSettings="taskInfo" :code="code" @handleUpload="handleFileUpload"
+        @submitResults="submitResults" @handleError="handleError"></CodeRunner>
     </div>
     <div v-else>
       <Button @click="runTask">Start Task</Button>
     </div>
     <div class="results">
       <div v-if="Object.keys(outputData).length > 0" class="outputs">
-        Outputs: <JsonViewer :value="outputData"></JsonViewer>
+        Outputs: <VueJsonPretty :data="outputData"></VueJsonPretty>
       </div>
       <div v-if="Object.keys(results).length > 0" class="results">
-        Results: <JsonViewer :value="results"></JsonViewer>
+        Results: <VueJsonPretty :data="results"></VueJsonPretty>
       </div>
       <div v-if="Object.keys(persistent).length > 0" class="results">
-        Persistent: <JsonViewer :value="persistent"></JsonViewer>
+        Persistent: <VueJsonPretty :data="persistent"></VueJsonPretty>
       </div>
       <div v-if="uploadedFiles.length > 0" class="uploadedFiles">
         Uploaded Files:
-        <FileViewerDialog
-          v-for="file in uploadedFiles"
-          :fileName="file.name"
-          :file="file.file"
-        ></FileViewerDialog>
+        <FileViewerDialog v-for="file in uploadedFiles" :fileName="file.name" :file="file.file"></FileViewerDialog>
       </div>
     </div>
   </div>
@@ -46,7 +37,7 @@ import JsRunner from "@/components/jsrunner/JsRunner.vue";
 import CodeRunner from "@/components/coderunner/CodeRunner.vue";
 import FileViewerDialog from "@/components/utils/FileViewerDialog.vue";
 import Button from "primevue/button";
-import JsonViewer from "vue-json-viewer";
+import VueJsonPretty from 'vue-json-pretty';
 
 import { useErrorStore } from "@/stores";
 import { mapState } from "pinia";
@@ -61,7 +52,7 @@ export default {
     PsychoJsRunner,
     Button,
     JsRunner,
-    JsonViewer,
+    VueJsonPretty,
     CodeRunner,
     FileViewerDialog,
   },
@@ -130,21 +121,22 @@ export default {
     /**
      * Set the task to active
      */
-    runTask() {
+    async runTask() {
       this.outputData = [];
       this.uploadedFiles = [];
       this.results = {};
-      this.compileTask()
-        .then(() => {
-          this.isRunningTask = true;
-        })
-        .catch((err) => {
-          if (err.response?.data) {
-            this.errorStore.raiseError("error", err.response.data);
-          } else {
-            this.errorStore.raiseError("error", err.message);
-          }
-        });
+      try {
+        await this.compileTask()
+        this.isRunningTask = true;
+      }
+      catch (err) {
+        this.isRunningTask = false;
+        if (err.response?.data) {
+          this.errorStore.raiseError("error", err.response.data);
+        } else {
+          this.errorStore.raiseError("error", err.message);
+        }
+      }
     },
     stopTask() {
       this.isRunningTask = false;

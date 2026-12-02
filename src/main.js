@@ -22,6 +22,9 @@ import "primeflex/primeflex.css";
 //SOILE Specific css
 import "@/assets/globalStyles.css";
 
+// Json Viewer css
+import 'vue-json-pretty/lib/styles.css'
+
 // localisation support
 import i18n from "./i18n";
 

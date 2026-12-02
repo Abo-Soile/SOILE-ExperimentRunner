@@ -1,10 +1,5 @@
 <template>
-  <iframe
-    ref="soilehtml"
-    allowfullscreen
-    class="experimentview"
-    :srcdoc="soilehtml"
-  >
+  <iframe ref="soilehtml" allowfullscreen class="experimentview" :srcdoc="soilehtml">
   </iframe>
 </template>
 
@@ -45,7 +40,7 @@ export default {
       soilehtml: soilehtmlpage,
       soileStyle: null,
       testPhaseScript: null,
-      soileScript: null,      
+      soileScript: null,
     };
   },
   unmount() {
@@ -118,13 +113,13 @@ export default {
     this.soileContentWindow.handleSubmit = this.handleSubmit;
     this.soileContentWindow.handleError = this.handleError;
     this.soileContentWindow.levenshtein = this.levenshtein;
-    this.soileContentWindow.outputs = this.outputs;    
+    this.soileContentWindow.outputs = this.outputs;
     this.soileContentWindow.persistentData = { ...this.persistentData };
     this.soileContentWindow.soileconfig = {
-      startText : this.$i18n.t("startNext")
+      startText: this.$t("startNext")
     }
     this.setupTask();
-  },
+  }
 };
 </script>
 
@@ -151,6 +146,7 @@ export default {
 *.hiddenelem {
   visibility: hidden;
 }
+
 *.invisibleElement {
   visibility: hidden;
 }
