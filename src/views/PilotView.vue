@@ -8,14 +8,14 @@
     </div>
     <div v-if="finished">
       <h3>Results</h3>
-      <VueJsonPretty :data="results"></VueJsonPretty>
+      <VueJsonPretty :data="results" :deep="1"></VueJsonPretty>
       <div v-if="outputData.length > 0">
         <h3>OUtputs</h3>
-        <VueJsonPretty :data="outputData"></VueJsonPretty>
+        <VueJsonPretty :data="outputData" :deep="1"></VueJsonPretty>
       </div>
       <div v-if="persistentData.length > 0">
         <h3>Persistent Data</h3>
-        <VueJsonPretty :data="persistentData"></VueJsonPretty>
+        <VueJsonPretty :data="persistentData" :deep="1"></VueJsonPretty>
       </div>
       <div v-if="uploadedFiles.length > 0" class="uploadedFiles">
         Uploaded Files:
@@ -23,7 +23,7 @@
       </div>
       <div v-if="randomAssignments.length > 0">
         <h3>Random Assigments</h3>
-        <VueJsonPretty :data="randomAssignments"></VueJsonPretty>
+        <VueJsonPretty :data="randomAssignments" :deep="1"></VueJsonPretty>
       </div>
     </div>
   </div>

@@ -12,13 +12,13 @@
     </div>
     <div class="results">
       <div v-if="Object.keys(outputData).length > 0" class="outputs">
-        Outputs: <VueJsonPretty :data="outputData"></VueJsonPretty>
+        Outputs: <VueJsonPretty :data="outputData" deep="1"></VueJsonPretty>
       </div>
       <div v-if="Object.keys(results).length > 0" class="results">
-        Results: <VueJsonPretty :data="results"></VueJsonPretty>
+        Results: <VueJsonPretty :data="results" deep="1"></VueJsonPretty>
       </div>
       <div v-if="Object.keys(persistent).length > 0" class="results">
-        Persistent: <VueJsonPretty :data="persistent"></VueJsonPretty>
+        Persistent: <VueJsonPretty :data="persistent" deep="1"></VueJsonPretty>
       </div>
       <div v-if="uploadedFiles.length > 0" class="uploadedFiles">
         Uploaded Files:
